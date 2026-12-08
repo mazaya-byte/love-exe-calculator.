@@ -1,0 +1,402 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #FFF5DF;
+    font-family: 'Press Start 2P', cursive;
+}
+
+.calculator {
+    width: 360px;
+    padding: 25px;
+    background: #FFF9E9;
+    border: 8px solid #9D4B22;
+    box-shadow: 10px 10px 0 #9D4B22;
+}
+
+h1 {
+    font-size: 12px;
+    text-align: center;
+    color: #9D4B22;
+    margin: 0 0 22px;
+}
+
+.display {
+    height: 105px;
+    background: #F6B18A;
+    border: 5px solid #9D4B22;
+    padding: 10px;
+    margin-bottom: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.hearts {
+    text-align: center;
+    color: #D93675;
+    font-size: 15px;
+}
+
+#result {
+    text-align: right;
+    color: #8E431F;
+    font-size: 18px;
+    overflow: hidden;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+button {
+    height: 52px;
+    border: 3px solid #9D4B22;
+    background: #F2D7B8;
+    color: #8E431F;
+    font-family: inherit;
+    font-size: 10px;
+    cursor: pointer;
+    box-shadow: 3px 3px 0 #9D4B22;
+    transition: transform 0.1s;
+}
+
+button:nth-child(-n+4) {
+    background: #E6A04B;
+}
+
+button:nth-child(4n) {
+    background: #68C9C4;
+}
+
+button:last-child {
+    background: #B72D27;
+    color: #FFF5DF;
+}
+
+button:active {
+    transform: translate(3px, 3px);
+    box-shadow: none;
+}
+
+/* PIXEL HEART ANIMATION */
+
+.hearts.bounce {
+    animation: heartBounce 0.4s steps(4, end);
+}
+
+@keyframes heartBounce {
+    0% {
+        transform: translateY(0);
+    }
+
+    25% {
+        transform: translateY(-6px);
+    }
+
+    50% {
+        transform: translateY(0);
+    }
+
+    75% {
+        transform: translateY(-3px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+/* PIXEL AESTHETIC BACKGROUND */
+
+body {
+    background-color: #FFF5DF;
+    background-image:
+        radial-gradient(#E6C9A5 1.5px, transparent 1.5px);
+    background-size: 25px 25px;
+}
+
+/* DECORATIVE SPARKLES */
+
+.calculator {
+    position: relative;
+    z-index: 1;
+}
+
+.calculator::before {
+    content: "✦";
+    position: absolute;
+    top: -35px;
+    left: -35px;
+    color: #E6A04B;
+    font-size: 24px;
+}
+
+.calculator::after {
+    content: "♥";
+    position: absolute;
+    bottom: -35px;
+    right: -30px;
+    color: #F47BA6;
+    font-size: 25px;
+}
+
+/* BUTTON HOVER EFFECT */
+
+button:hover {
+    filter: brightness(1.08);
+}
+
+button:active {
+    transform: translate(3px, 3px);
+    box-shadow: none;
+}
+
+/* CUSTOM PIXEL HEART CURSOR */
+
+@media (pointer: fine) {
+    body {
+        cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath fill='%23F47BA6' d='M4 2h6v3h4V2h6v3h3v9h-3v3h-3v3h-3v3h-3v-3H8v-3H5v-3H2V5h2z'/%3E%3C/svg%3E") 4 4, auto;
+    }
+
+    button {
+        cursor: pointer;
+    }
+}
+
+/* FLOATING PIXEL DECORATIONS */
+
+.floating-decor {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.float-item {
+    position: absolute;
+    bottom: -40px;
+    font-size: 20px;
+    animation: floatUp 7s linear infinite;
+    opacity: 0;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.8;
+    }
+
+    85% {
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .float-item {
+        animation: none;
+        display: none;
+    }
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 420px) {
+    .calculator {
+        width: calc(100vw - 40px);
+        padding: 18px;
+        border-width: 6px;
+    }
+
+    .buttons {
+        gap: 10px;
+    }
+
+    button {
+        height: 48px;
+        font-size: 9px;
+    }
+
+    .display {
+        height: 100px;
+    }
+
+    h1 {
+        font-size: 10px;
+    }
+}
+
+/* KEYBOARD ACCESSIBILITY */
+
+button:focus-visible {
+    outline: 3px dashed #D93675;
+    outline-offset: 4px;
+}
+
+/* SMOOTH FINISH */
+
+.calculator {
+    border-radius: 2px;
+}
+
+button {
+    image-rendering: pixelated;
+}
+
+/* HISTORY PANEL */
+
+.history-panel {
+    margin-top: 25px;
+    padding: 15px;
+    background: #FFF5DF;
+    border: 3px solid #9D4B22;
+    color: #9D4B22;
+}
+
+.history-panel h2 {
+    font-size: 10px;
+    text-align: center;
+}
+
+#history-list {
+    list-style: none;
+    padding: 0;
+    font-size: 8px;
+    line-height: 2.5;
+    overflow-wrap: anywhere;
+}
+
+#clear-history {
+    width: 100%;
+    font-size: 8px;
+    height: 38px;
+    background: #F47BA6;
+}
+/* LOVE.exe Loading Screen */
+
+.loading-screen {
+    position: fixed;
+    inset: 0;
+    background: #FFF5DF;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    text-align: center;
+}
+
+.loading-content {
+    width: 85%;
+    max-width: 350px;
+    padding: 30px 20px;
+    background: #F6B18A;
+    border: 4px solid #9D4B22;
+    box-shadow: 8px 8px 0 #9D4B22;
+}
+
+.loading-content h1 {
+    color: #9D4B22;
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.loading-content p {
+    color: #9D4B22;
+    font-size: 9px;
+    margin: 18px 0;
+}
+
+.loading-bar {
+    height: 18px;
+    border: 3px solid #9D4B22;
+    background: #FFF5DF;
+    overflow: hidden;
+}
+
+.loading-progress {
+    width: 0%;
+    height: 100%;
+    background: #F47BA6;
+    animation: load 3s ease forwards;
+}
+
+@keyframes load {
+    to {
+        width: 100%;
+    }
+}
+/* THEME SWITCHER */
+
+.theme-switcher {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 15px 0;
+}
+
+.theme-btn {
+    width: 42px;
+    height: 38px;
+    border: 2px solid #9D4B22;
+    background: #FFF5DF;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 3px 3px 0 #9D4B22;
+}
+
+.theme-btn:hover {
+    transform: translateY(-3px);
+}
+
+/* CHOCOLATE THEME */
+
+.calculator.chocolate {
+    background: #6B3E2E;
+    border-color: #F6B18A;
+}
+
+.calculator.chocolate .display {
+    background: #E6A04B;
+}
+
+/* LAVENDER THEME */
+
+.calculator.lavender {
+    background: #E6D9FF;
+    border-color: #7955A5;
+}
+
+.calculator.lavender .display {
+    background: #D8B9F5;
+}
+
+.calculator.lavender h1 {
+    color: #7955A5;
+}
+.theme-btn.active {
+    transform: translateY(-4px);
+    box-shadow: 3px 6px 0 #9D4B22;
+    outline: 3px dashed #F47BA6;
+    outline-offset: 3px;
+}

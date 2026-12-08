@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOVE.exe - Pixel Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+   <div class="floating-decor" aria-hidden="true"></div>
+   <div class="loading-screen" id="loading-screen">
+    <div class="loading-content">
+        <h1>♡ LOVE.exe ♡</h1>
+        <p>Loading your happiness...</p>
+
+        <div class="loading-bar">
+            <div class="loading-progress"></div>
+        </div>
+
+        <p class="loading-percent">PLEASE WAIT ♡</p>
+    </div>
+</div>
+   <main class="calculator">
+        <h1>LOVE.exe</h1>
+<div class="theme-switcher">
+    <button class="theme-btn" data-theme="pink">🍓</button>
+    <button class="theme-btn" data-theme="chocolate">🍫</button>
+    <button class="theme-btn" data-theme="lavender">💜</button>
+</div>
+        <div class="display">
+            <div class="hearts">♥ ♥ ♥</div>
+            <div id="result">0</div>
+        </div>
+
+        <div class="buttons">
+            <button>AC</button>
+            <button>±</button>
+            <button>%</button>
+            <button>÷</button>
+
+            <button>7</button>
+            <button>8</button>
+            <button>9</button>
+            <button>×</button>
+
+            <button>4</button>
+            <button>5</button>
+            <button>6</button>
+            <button>−</button>
+
+            <button>1</button>
+            <button>2</button>
+            <button>3</button>
+            <button>+</button>
+
+            <button>⌫</button>
+            <button>0</button>
+            <button>.</button>
+            <button>=</button>
+        </div>
+   
+<section class="history-panel">
+    <h2>♡ HISTORY ♡</h2>
+    <ul id="history-list">
+        <li>No calculations yet...</li>
+    </ul>
+    <button id="clear-history">CLEAR HISTORY</button>
+</section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
