@@ -34,7 +34,8 @@ LOVE.exe is a beginner-friendly frontend project created to practise web develop
 1. Download or clone this repository.
 2. Open the project folder in VS Code.
 3. Open `index.html` using Live Server.
-
+   
+LOVE.exe — Website deployment update ♡
 ---
 
 Made with ♡ and a little bit of code.
